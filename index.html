@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuitry — Your First Steps into Robotics & Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="trace-progress" id="traceProgress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Circuitry</span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#definitions" data-nav>Definitions</a>
+      <a href="#parts" data-nav>Parts</a>
+      <a href="#tools" data-nav>Tools</a>
+      <a href="#workflow" data-nav>Workflow</a>
+      <a href="#roadmap" data-nav>Roadmap</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <p class="eyebrow">// FIELD_GUIDE.INIT — ROBOTICS &amp; AUTOMATION</p>
+      <h1 class="hero-title">
+        Everything that moves<br>
+        on its own <span class="accent-text">started as a circuit</span><br>
+        someone dared to close.
+      </h1>
+      <p class="hero-sub">
+        Circuitry is a ground-floor guide for absolute beginners: what robotics actually is, the
+        parts that make a machine perceive and act, the tools you'll hold in your hands, and the
+        exact path from a blank notebook to a working prototype.
+      </p>
+      <div class="hero-actions">
+        <a href="#definitions" class="btn btn-primary">Start learning <span aria-hidden="true">→</span></a>
+        <a href="#roadmap" class="btn btn-ghost">See the roadmap</a>
+      </div>
+      <div class="hero-trace" aria-hidden="true">
+        <svg viewBox="0 0 600 90" preserveAspectRatio="none">
+          <path class="trace-path" d="M0,45 L120,45 L150,15 L230,15 L260,45 L380,45 L410,75 L480,75 L510,45 L600,45" />
+          <circle class="trace-node" cx="0" cy="45" r="4"/>
+          <circle class="trace-node" cx="230" cy="15" r="4"/>
+          <circle class="trace-node" cx="410" cy="75" r="4"/>
+          <circle class="trace-node" cx="600" cy="45" r="4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEFINITIONS -->
+  <section class="section" id="definitions">
+    <div class="section-head">
+      <p class="eyebrow">// 01 — CORE_VOCABULARY</p>
+      <h2>Four words people mix up constantly</h2>
+      <p class="section-sub">Robotics, automation, mechatronics, and cyber-physical systems overlap — but each answers a different question. Get these straight and the rest of the field snaps into focus.</p>
+    </div>
+
+    <div class="bento definitions-bento">
+      <article class="bento-card card-lg" data-reveal>
+        <span class="card-tag mono">DEFINITION 01</span>
+        <h3>Robotics</h3>
+        <p>The design, construction, and operation of machines — <strong>robots</strong> — that sense their environment, make a decision, and physically act on the world without a human directly steering every motion. A robot doesn't need to look humanoid; a robotic arm welding a car door and a drone mapping a field both qualify.</p>
+      </article>
+      <article class="bento-card" data-reveal>
+        <span class="card-tag mono">DEFINITION 02</span>
+        <h3>Automation</h3>
+        <p>The use of control systems to run a process with minimal human input. Automation is broader than robotics — a thermostat, a washing machine cycle, and a factory conveyor are all automated, even though none of them are robots.</p>
+      </article>
+      <article class="bento-card" data-reveal>
+        <span class="card-tag mono">DEFINITION 03</span>
+        <h3>Mechatronics</h3>
+        <p>The engineering discipline that fuses mechanical engineering, electronics, and software into one integrated design. It's the "how" behind robotics — the practice of building the physical body and the electronic nervous system as a single coherent product.</p>
+      </article>
+      <article class="bento-card card-lg" data-reveal>
+        <span class="card-tag mono">DEFINITION 04</span>
+        <h3>Cyber-Physical Systems</h3>
+        <p>Systems where software and physical hardware are tightly interlinked and constantly influence each other in real time — sensors feed data to algorithms, algorithms compute a response, and actuators change the physical world, which the sensors then read again. A self-driving car is a cyber-physical system; so is a smart power grid.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PARTS -->
+  <section class="section section-alt" id="parts">
+    <div class="section-head">
+      <p class="eyebrow">// 02 — ANATOMY</p>
+      <h2>The three pillars of every robot</h2>
+      <p class="section-sub">Strip any robot down and you'll find the same three categories of component, working in a loop. Pick a pillar to see what's inside it.</p>
+    </div>
+
+    <div class="tabs" id="partsTabs">
+      <div class="tab-list" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="actuators">
+          <span class="tab-icon" aria-hidden="true">⚙</span> Actuators
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="sensors">
+          <span class="tab-icon" aria-hidden="true">◎</span> Sensors
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="controllers">
+          <span class="tab-icon" aria-hidden="true">▤</span> Controllers
+        </button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel active" data-panel="actuators">
+          <p class="panel-intro">Actuators are the muscles — they convert electrical energy into physical motion or force.</p>
+          <div class="part-grid">
+            <div class="part-item">
+              <span class="mono part-code">ACT-01</span>
+              <h4>DC Motors</h4>
+              <p>Spin continuously in one direction when powered. Cheap, simple, and the default choice for wheels, fans, and anything that just needs to rotate fast.</p>
+            </div>
+            <div class="part-item">
+              <span class="mono part-code">ACT-02</span>
+              <h4>Servo Motors</h4>
+              <p>Rotate to a precise, commanded angle (often 0–180°) and hold it. Built-in feedback makes them ideal for robotic arms, steering, and camera gimbals.</p>
+            </div>
+            <div class="part-item">
+              <span class="mono part-code">ACT-03</span>
+              <h4>Stepper Motors</h4>
+              <p>Move in exact, repeatable increments ("steps") with no feedback required. Favored in 3D printers and CNC machines where positioning accuracy matters.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sensors">
+          <p class="panel-intro">Sensors are the senses — they turn real-world conditions into electrical signals a controller can read.</p>
+          <div class="part-grid">
+            <div class="part-item">
+              <span class="mono part-code">SEN-01</span>
+              <h4>Ultrasonic Sensors</h4>
+              <p>Emit a sound pulse and time its echo to measure distance. The standard, low-cost choice for obstacle detection and parking-sensor-style logic.</p>
+            </div>
+            <div class="part-item">
+              <span class="mono part-code">SEN-02</span>
+              <h4>Infrared (IR) Sensors</h4>
+              <p>Detect reflected infrared light to sense proximity, line edges, or simple object presence. Common in line-following robots and basic obstacle avoidance.</p>
+            </div>
+            <div class="part-item">
+              <span class="mono part-code">SEN-03</span>
+              <h4>IMUs</h4>
+              <p>Inertial Measurement Units combine an accelerometer and gyroscope to report orientation, tilt, and rotation — essential for anything that needs to balance or navigate.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="controllers">
+          <p class="panel-intro">Controllers are the brain — they read sensor data, run the logic, and issue commands to actuators.</p>
+          <div class="part-grid">
+            <div class="part-item">
+              <span class="mono part-code">CTL-01</span>
+              <h4>Arduino</h4>
+              <p>A microcontroller board built for direct, real-time hardware control. Ideal for beginners: reads sensors and drives motors with simple, predictable code.</p>
+            </div>
+            <div class="part-item">
+              <span class="mono part-code">CTL-02</span>
+              <h4>Raspberry Pi</h4>
+              <p>A full mini-computer running an operating system. Used when a project needs vision processing, networking, or more complex decision-making than a microcontroller allows.</p>
+            </div>
+            <div class="part-item">
+              <span class="mono part-code">CTL-03</span>
+              <h4>PLCs</h4>
+              <p>Programmable Logic Controllers — industrial-grade brains built for reliability in factories, running automation logic for years without fail.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="section" id="tools">
+    <div class="section-head">
+      <p class="eyebrow">// 03 — WORKBENCH</p>
+      <h2>What you'll actually hold and open</h2>
+      <p class="section-sub">A minimal, real toolkit — nothing here is optional flair. Each tool solves one specific problem you'll hit in your first project.</p>
+    </div>
+
+    <div class="bento tools-bento">
+      <article class="bento-card tool-card" data-reveal>
+        <span class="tool-icon" aria-hidden="true">⏺</span>
+        <span class="card-tag mono">HARDWARE</span>
+        <h3>Soldering Iron</h3>
+        <p>Melts solder to permanently join wires and components to a circuit board — how a prototype becomes a durable build.</p>
+      </article>
+      <article class="bento-card tool-card" data-reveal>
+        <span class="tool-icon" aria-hidden="true">⏚</span>
+        <span class="card-tag mono">HARDWARE</span>
+        <h3>Multimeter</h3>
+        <p>Measures voltage, current, and resistance. The first thing you reach for when a circuit isn't behaving — it tells you why.</p>
+      </article>
+      <article class="bento-card tool-card" data-reveal>
+        <span class="tool-icon" aria-hidden="true">▦</span>
+        <span class="card-tag mono">HARDWARE</span>
+        <h3>Breadboard</h3>
+        <p>A solderless grid for wiring circuits temporarily. Lets you test an idea in minutes and rewire it just as fast when it's wrong.</p>
+      </article>
+      <article class="bento-card tool-card" data-reveal>
+        <span class="tool-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span class="card-tag mono">SOFTWARE</span>
+        <h3>IDEs</h3>
+        <p>The Arduino IDE or VS Code is where you write, compile, and upload the code that gives your controller its logic.</p>
+      </article>
+      <article class="bento-card tool-card" data-reveal>
+        <span class="tool-icon" aria-hidden="true">◈</span>
+        <span class="card-tag mono">SOFTWARE</span>
+        <h3>CAD Software</h3>
+        <p>Tools like Fusion 360 let you design a robot's physical body digitally before you ever cut or print material.</p>
+      </article>
+      <article class="bento-card tool-card" data-reveal>
+        <span class="tool-icon" aria-hidden="true">⎌</span>
+        <span class="card-tag mono">HARDWARE</span>
+        <h3>Wire Strippers</h3>
+        <p>Cleanly remove insulation from wire ends without nicking the copper — a small tool that prevents a dozen intermittent faults later.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="section section-alt" id="workflow">
+    <div class="section-head">
+      <p class="eyebrow">// 04 — SIGNAL_FLOW</p>
+      <h2>How a robot actually thinks</h2>
+      <p class="section-sub">Every robot, no matter how advanced, runs the same three-stage loop below on repeat. Step through it.</p>
+    </div>
+
+    <div class="flow" id="flowDiagram">
+      <div class="flow-trace" aria-hidden="true">
+        <svg viewBox="0 0 900 40" preserveAspectRatio="none">
+          <path class="flow-trace-path" d="M0,20 L900,20"/>
+        </svg>
+      </div>
+
+      <button class="flow-stage active" data-stage="input">
+        <span class="flow-index mono">STAGE 01</span>
+        <span class="flow-label">Input / Sensory</span>
+      </button>
+      <button class="flow-stage" data-stage="processing">
+        <span class="flow-index mono">STAGE 02</span>
+        <span class="flow-label">Processing / Logic</span>
+      </button>
+      <button class="flow-stage" data-stage="output">
+        <span class="flow-index mono">STAGE 03</span>
+        <span class="flow-label">Output / Action</span>
+      </button>
+    </div>
+
+    <div class="flow-detail" id="flowDetail">
+      <div class="flow-detail-inner active" data-detail="input">
+        <h3>Input / Sensory</h3>
+        <p>Sensors continuously sample the environment — an ultrasonic sensor pings for distance, an IR sensor reads a line on the floor, an IMU reports tilt. Each reading is converted into an electrical signal and sent to the controller as raw data.</p>
+      </div>
+      <div class="flow-detail-inner" data-detail="processing">
+        <h3>Processing / Logic</h3>
+        <p>The controller — an Arduino, Raspberry Pi, or PLC — runs the program's logic against the incoming sensor data. It compares readings, checks conditions, and decides what should happen next, exactly the way a set of "if this, then that" rules would.</p>
+      </div>
+      <div class="flow-detail-inner" data-detail="output">
+        <h3>Output / Action</h3>
+        <p>The controller sends a command to an actuator — a servo turns, a DC motor spins, an LED lights up. That physical change alters the environment, which the sensors pick up again on the next loop, closing the cycle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="section" id="roadmap">
+    <div class="section-head">
+      <p class="eyebrow">// 05 — PROJECT_ROADMAP</p>
+      <h2>From blank page to working prototype</h2>
+      <p class="section-sub">A realistic order of operations for a first robotics project — skip a stage and you'll usually pay for it two stages later.</p>
+    </div>
+
+    <ol class="roadmap-timeline">
+      <li class="roadmap-step" data-reveal>
+        <span class="roadmap-num mono">01</span>
+        <div class="roadmap-body">
+          <h3>Ideation</h3>
+          <p>Define one specific problem your robot solves and its minimum required behavior. A "line-following robot that stops at a red marker" is a real spec; "a smart robot" is not.</p>
+        </div>
+      </li>
+      <li class="roadmap-step" data-reveal>
+        <span class="roadmap-num mono">02</span>
+        <div class="roadmap-body">
+          <h3>Schematics</h3>
+          <p>Sketch how every component connects electrically — power source, controller pins, sensors, and actuators — before touching a breadboard. This is where wiring mistakes get caught for free.</p>
+        </div>
+      </li>
+      <li class="roadmap-step" data-reveal>
+        <span class="roadmap-num mono">03</span>
+        <div class="roadmap-body">
+          <h3>Prototyping</h3>
+          <p>Build the circuit on a breadboard and assemble a rough physical frame. The goal here is a working proof of concept, not a finished product.</p>
+        </div>
+      </li>
+      <li class="roadmap-step" data-reveal>
+        <span class="roadmap-num mono">04</span>
+        <div class="roadmap-body">
+          <h3>Coding</h3>
+          <p>Write the control logic in small, testable pieces — first confirm you can read a sensor correctly, then confirm you can drive a motor, then combine them.</p>
+        </div>
+      </li>
+      <li class="roadmap-step" data-reveal>
+        <span class="roadmap-num mono">05</span>
+        <div class="roadmap-body">
+          <h3>Testing</h3>
+          <p>Run the robot in the real conditions it'll face, not just on your desk. Expect to loop back to schematics or code — testing is where most of the real learning happens.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="brand-text">Circuitry</span>
+    <p>A ground-floor field guide for people just starting in robotics &amp; automation.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
